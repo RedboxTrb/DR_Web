@@ -1596,6 +1596,65 @@ footer{padding:52px 60px 28px;}
 html.hx-lock{overflow:hidden}
 .nav-links{gap:clamp(12px,1.9vw,32px)}.nav-links a{white-space:nowrap}.nav-btn-ghost,.nav-btn{white-space:nowrap}
 </style>
+<style id="cr-ux">
+/* ── Typography: clearer, calmer text ── */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-feature-settings:'calt','cv11';line-height:1.6;}
+h1,h2,h3,h4{letter-spacing:-.015em;text-wrap:balance;}
+p,li,.hero-sub{text-wrap:pretty;}
+.hero-h1,.sec-h2{letter-spacing:-.025em;}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px;}
+@media(max-width:640px){
+  .stat-label,.trust-label{font-size:11px;}
+  .hero-sub{font-size:16px;line-height:1.65;}
+  .nav-btn,.nav-btn-ghost,.btn-primary,.btn-ghost,.analyze-btn,.ar-btn-ghost,.ar-btn-primary{min-height:44px;}
+  .nav-hamburger{min-width:44px;min-height:44px;align-items:center;justify-content:center;}
+  .nav-logo{min-height:44px;}
+  input[type=text],input[type=email],input[type=password],input[type=search],input[type=tel],input[type=number],select,textarea{font-size:16px;min-height:44px;}
+  .ch-back,.footer-cta,.footer-mail,.auth-forgot,.val-more{display:inline-flex;align-items:center;min-height:44px;}
+  #cr-theme{left:12px;bottom:14px;}
+  /* Phones: the dark eye photo sat behind dark text. Use the same light-on-dark treatment as larger screens. */
+  .v5 .ohero-ov{background:linear-gradient(to bottom,rgba(4,12,12,.74) 0%,rgba(4,12,12,.6) 55%,rgba(4,12,12,.3) 100%);}
+  .v5 .ohero-h1{color:#fff;}
+  .v5 .ohero-sub,.v5 .hx-hero .ohero-sub{color:#D3DCE0;font-size:15px;}
+  .v5 .ohero-badge{background:rgba(34,183,163,.16);border-color:rgba(34,183,163,.55);color:#86E6D8;}
+}
+
+/* ── Theme toggle button ── */
+#cr-theme{position:fixed;left:16px;bottom:16px;z-index:9000;width:44px;height:44px;border-radius:50%;border:1px solid var(--g200);background:var(--white);color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(12,16,36,.18);transition:transform .2s;}
+#cr-theme:hover{transform:scale(1.07);}
+#cr-theme svg{width:20px;height:20px;}
+#cr-theme .cr-sun{display:none;}
+html[data-theme=dark] #cr-theme .cr-sun{display:block;}
+html[data-theme=dark] #cr-theme .cr-moon{display:none;}
+
+/* ── Dark mode: invert the page, then restore photos and designed-dark areas ── */
+html[data-theme=dark]{color-scheme:dark;background:#ececec;filter:invert(1) hue-rotate(180deg);}
+html[data-theme=dark]{--white:#efefef;--offwhite:#e9e9ea;--g100:#e5e5e7;--g200:#d4d4d7;}
+html[data-theme=dark] img,html[data-theme=dark] video,html[data-theme=dark] canvas,html[data-theme=dark] iframe,html[data-theme=dark] .ar-fundus,html[data-theme=dark] .ohero,html[data-theme=dark] footer,html[data-theme=dark] .auth-left,html[data-theme=dark] .sim-view,html[data-theme=dark] .fp-map{filter:invert(1) hue-rotate(180deg);}
+html[data-theme=dark] .ohero img,html[data-theme=dark] footer img,html[data-theme=dark] .auth-left img,html[data-theme=dark] .sim-view canvas,html[data-theme=dark] .sim-view img,html[data-theme=dark] .fp-map img{filter:none;}
+
+/* ── Analysis progress ── */
+#cr-prog{display:none;margin:-8px 0 24px;padding:18px 20px;border:1px solid var(--g200);border-radius:14px;background:var(--offwhite);}
+#cr-prog.show{display:block;}
+#cr-prog .cp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--navy);}
+#cr-prog .cp-time{font-size:12px;font-weight:600;color:var(--g500);font-variant-numeric:tabular-nums;}
+#cr-prog ol{list-style:none;display:flex;flex-direction:column;gap:9px;}
+#cr-prog li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--g400);transition:color .3s;}
+#cr-prog li .cp-dot{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--g300);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--white);line-height:1;}
+#cr-prog li.done{color:var(--g600);}
+#cr-prog li.done .cp-dot{background:var(--teal);border-color:var(--teal);}
+#cr-prog li.done .cp-dot::after{content:'\2713';}
+#cr-prog li.now{color:var(--navy);font-weight:600;}
+#cr-prog li.now .cp-dot{border-color:var(--teal);border-top-color:transparent;animation:cp-spin .8s linear infinite;}
+#cr-prog .cp-note{margin-top:12px;font-size:12px;color:var(--g500);line-height:1.5;}
+@keyframes cp-spin{to{transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce){#cr-prog li.now .cp-dot{animation:none;border-top-color:var(--teal);}#cr-theme{transition:none;}}
+</style>
+<script>
+/* Apply a saved theme before first paint so the page never flashes light. */
+try{if(localStorage.getItem('cr-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}
+</script>
 </head>
 <body>
 
@@ -7332,6 +7391,51 @@ refresh();
 <script>
 /* the footprint map is written once on the validation page; the Validation sheet shows a copy */
 (function(){var s=document.getElementById('footprint'),t=document.getElementById('fp-slot');if(!s||!t)return;var c=s.cloneNode(true);c.removeAttribute('id');c.removeAttribute('aria-labelledby');c.setAttribute('aria-label','Our footprint in Rajasthan');var h=c.querySelector('#fp-t');if(h)h.removeAttribute('id');t.appendChild(c);})();
+</script>
+<script id="cr-ux-js">
+(function(){
+  /* Theme toggle */
+  var root=document.documentElement,meta=document.querySelector('meta[name=theme-color]');
+  var btn=document.createElement('button');
+  btn.id='cr-theme';btn.type='button';
+  btn.innerHTML='<svg class="cr-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="cr-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function sync(){var d=root.getAttribute('data-theme')==='dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',d?'true':'false');if(meta)meta.setAttribute('content',d?'#0C1024':'#0C1024');}
+  btn.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d)root.removeAttribute('data-theme');else root.setAttribute('data-theme','dark');
+    try{localStorage.setItem('cr-theme',d?'light':'dark');}catch(e){}
+    sync();
+  });
+  sync();document.body.appendChild(btn);
+
+  /* Analysis progress: the server answers once, so the steps below are indicative
+     and advance on a timer; the last one stays active until the reply arrives. */
+  var STEPS=[['Uploading your image',0],['Checking the image',2],['Grading diabetic retinopathy',4],['Mapping retinal vessels',9],['Preparing your results',15]];
+  var box=null,timer=null,t0=0;
+  function build(){
+    if(box)return box;
+    var anchor=document.getElementById('analyze-btn');if(!anchor)return null;
+    box=document.createElement('div');box.id='cr-prog';box.setAttribute('role','status');box.setAttribute('aria-live','polite');
+    box.innerHTML='<div class="cp-head"><span>Analysing your image</span><span class="cp-time" id="cp-time">0s</span></div><ol>'+STEPS.map(function(s){return '<li><span class="cp-dot"></span>'+s[0]+'</li>';}).join('')+'</ol><div class="cp-note">Lesion maps are prepared after grading and appear on the results page as they finish.</div>';
+    anchor.insertAdjacentElement('afterend',box);return box;
+  }
+  function tick(){
+    var s=(Date.now()-t0)/1000,idx=0,items=box.querySelectorAll('li');
+    STEPS.forEach(function(st,i){if(s>=st[1])idx=i;});
+    items.forEach(function(li,i){li.className=i<idx?'done':(i===idx?'now':'');});
+    document.getElementById('cp-time').textContent=Math.floor(s)+'s';
+  }
+  function start(){if(!build())return;t0=Date.now();box.classList.add('show');tick();clearInterval(timer);timer=setInterval(tick,500);}
+  function stop(){clearInterval(timer);timer=null;if(box)box.classList.remove('show');}
+  var orig=window.analyzeImages;
+  if(typeof orig==='function'){
+    window.analyzeImages=async function(){
+      if(typeof _uploadedFiles==='undefined'||_uploadedFiles.length===0){return orig.apply(this,arguments);}
+      start();
+      try{return await orig.apply(this,arguments);}finally{stop();}
+    };
+  }
+})();
 </script>
 </body>
 </html>
